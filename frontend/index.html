@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Voice Receptionist Demo (Option A) — Dark Console</title>
+  <title>Voice Receptionist (Option A) — Dark Voice Console</title>
   <style>
     :root{
       --bg0:#070b16;
@@ -20,6 +20,7 @@
       --shadow: 0 12px 30px rgba(0,0,0,0.35);
       --r18:18px;
       --r22:22px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
     *{box-sizing:border-box;}
     body{
@@ -30,7 +31,7 @@
                   linear-gradient(180deg, var(--bg0), var(--bg1));
       color: var(--text);
       padding: 24px;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
     }
     .topbar{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:16px;}
@@ -44,7 +45,7 @@
       border-radius:999px;color:var(--muted);font-size:12px;
     }
 
-    .console{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;align-items:start;}
+    .console{display:grid;grid-template-columns:1fr 1.55fr;gap:16px;align-items:start;}
     .col{display:flex;flex-direction:column;gap:16px;}
 
     .panel{
@@ -93,30 +94,33 @@
       padding:10px 12px;border-radius:14px;border:1px solid var(--stroke);
       background: rgba(255,255,255,0.05);color: var(--text);cursor:pointer;
       transition: transform .06s ease, background .12s ease, border-color .12s ease;
-      font-weight:700;
+      font-weight:800;
     }
     button:hover{ background: rgba(255,255,255,0.08); border-color: var(--stroke2); }
     button:active{ transform: translateY(1px); }
     button:disabled{ opacity:0.55; cursor:not-allowed; }
     .primary{border-color: rgba(78,163,255,0.35); background: rgba(78,163,255,0.14);}
     .primary:hover{ background: rgba(78,163,255,0.18); }
+    .danger{border-color: rgba(255,107,107,0.40); background: rgba(255,107,107,0.12);}
+    .danger:hover{ background: rgba(255,107,107,0.16); }
 
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
     label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;}
-    select, textarea{
+    select, textarea, input{
       width:100%;border-radius:14px;border:1px solid var(--stroke);
       background: rgba(0,0,0,0.18);color: var(--text);
       padding:10px 12px;outline:none;
     }
     textarea{min-height:110px;resize: vertical;}
     select{cursor:pointer;}
-    .hint{margin-top:10px;font-size:12px;color:var(--muted2);line-height:1.4;}
+    .hint{margin-top:10px;font-size:12px;color:var(--muted2);line-height:1.45;}
 
+    /* Chat */
     .chat{
       border:1px solid var(--stroke);
       background: rgba(0,0,0,0.12);
       border-radius: var(--r18);
-      padding:12px;height:380px;overflow:auto;
+      padding:12px;height:360px;overflow:auto;
       display:flex;flex-direction:column;gap:10px;
     }
     .bubble{
@@ -135,7 +139,6 @@
     .meta{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:4px;letter-spacing:0.2px;}
     .text{white-space: pre-wrap;font-size:13px;color: var(--text);}
 
-    .section{margin-top:12px;}
     .pill{
       display:inline-flex;align-items:center;gap:8px;
       padding:6px 10px;border-radius:999px;border:1px solid var(--stroke);
@@ -159,6 +162,44 @@
     }
     .hidden{display:none;}
 
+    /* Captured fields */
+    .kv{
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,0.12);
+      border-radius: var(--r18);
+      padding:12px;
+    }
+    .kvRow{
+      display:grid;
+      grid-template-columns: 110px 1fr auto;
+      gap:10px;
+      align-items:center;
+      padding:8px 0;
+      border-top:1px dashed rgba(255,255,255,0.08);
+    }
+    .kvRow:first-child{border-top:none;padding-top:0;}
+    .k{color:var(--muted);font-size:12px;font-weight:900;letter-spacing:0.2px;}
+    .v{
+      font-family: var(--mono);
+      font-size:12px;
+      color: var(--text);
+      opacity: 0.9;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .miniBtn{
+      padding:8px 10px;
+      border-radius: 12px;
+      font-size:12px;
+      font-weight:900;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,0.05);
+      cursor:pointer;
+    }
+    .miniBtn:hover{ background: rgba(255,255,255,0.08); border-color: var(--stroke2); }
+
+    /* Calendar */
     .calendar{
       border:1px solid var(--stroke);
       border-radius: var(--r18);
@@ -186,7 +227,7 @@
     .slot{
       padding:8px 10px;border-radius:999px;border:1px solid var(--stroke);
       background: rgba(255,255,255,0.05);
-      cursor:pointer;font-size:12px;font-weight:800;color: var(--text);
+      cursor:pointer;font-size:12px;font-weight:900;color: var(--text);
     }
     .slot:hover{ background: rgba(255,255,255,0.08); border-color: var(--stroke2); }
     .slot.booked{
@@ -197,10 +238,10 @@
     }
 
     .footnote{
-      margin-top:14px;color:var(--muted2);font-size:12px;line-height:1.4;
+      margin-top:14px;color:var(--muted2);font-size:12px;line-height:1.45;
       border-top:1px solid var(--stroke);padding-top:12px;
     }
-    @media (max-width: 980px){ .console{grid-template-columns: 1fr;} }
+    @media (max-width: 980px){ .console{grid-template-columns: 1fr;} .kvRow{grid-template-columns:100px 1fr auto;} }
   </style>
 </head>
 <body>
@@ -209,13 +250,14 @@
     <div class="titleBlock">
       <h2>Voice Receptionist (Option A) — Demo Console</h2>
       <div class="sub">
-        Push-to-talk voice intake with rules-based flow + consent pause (Variant A) + corrections + calendar slot offering.
+        Push-to-talk voice intake with <b>Consent pause</b>, <b>per-field confirmation</b>, <b>Edit buttons</b>, and a <b>calendar slot offer</b>.
         <br/>No audio is stored. This demo does not provide medical advice.
       </div>
     </div>
     <div class="chips">
       <div class="chip">🎙 Browser STT</div>
       <div class="chip">🗣 Browser TTS</div>
+      <div class="chip">✅ Confirm & Edit</div>
       <div class="chip">🗓️ Calendar demo</div>
       <div class="chip">🛡️ Rule-based</div>
     </div>
@@ -241,7 +283,7 @@
           <div class="rowBtns">
             <button id="btnStart" class="primary">🎙 Start Listening</button>
             <button id="btnStop" disabled>⏹ Stop</button>
-            <button id="btnReset">🔄 Reset</button>
+            <button id="btnReset" class="danger">🔄 Reset</button>
           </div>
 
           <div class="grid2">
@@ -259,7 +301,43 @@
           </div>
 
           <div class="hint">
-            Tip: Speak, then press Stop. To correct: say “change my phone number” / “stimmt nicht” / “no, eight”.
+            Correction works in <b>three ways</b>:
+            <br/>1) The agent asks “Is that correct?” → say <b>Ja/Nein</b>
+            <br/>2) Use voice command anytime: <b>“Ändere Telefonnummer …”</b> / <b>“Change my phone to …”</b>
+            <br/>3) Click <b>Edit</b> buttons on the captured fields panel.
+          </div>
+        </div>
+
+        <div class="kv" style="margin-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <div style="font-weight:900;letter-spacing:0.2px;">Captured Fields</div>
+            <div style="color:var(--muted2);font-size:12px;">click Edit to correct</div>
+          </div>
+
+          <div class="kvRow">
+            <div class="k">Name</div>
+            <div class="v" id="vName">—</div>
+            <button class="miniBtn" id="editName">Edit</button>
+          </div>
+          <div class="kvRow">
+            <div class="k">Phone</div>
+            <div class="v" id="vPhone">—</div>
+            <button class="miniBtn" id="editPhone">Edit</button>
+          </div>
+          <div class="kvRow">
+            <div class="k">Reason</div>
+            <div class="v" id="vReason">—</div>
+            <button class="miniBtn" id="editReason">Edit</button>
+          </div>
+          <div class="kvRow">
+            <div class="k">Pain</div>
+            <div class="v" id="vPain">—</div>
+            <button class="miniBtn" id="editPain">Edit</button>
+          </div>
+          <div class="kvRow">
+            <div class="k">Pref. time</div>
+            <div class="v" id="vTime">—</div>
+            <button class="miniBtn" id="editTime">Edit</button>
           </div>
         </div>
       </div>
@@ -310,7 +388,7 @@
 
         <div id="chat" class="chat"></div>
 
-        <div class="section">
+        <div style="margin-top:12px;">
           <label>Live transcript while speaking</label>
           <textarea id="liveTranscript" placeholder="You'll see live text here..." readonly></textarea>
         </div>
@@ -342,57 +420,72 @@
   </div>
 
 <script>
-/** ===========================
- *  STATE
- *  =========================== */
+/** =========================================================
+ *  STATE (single source of truth)
+ *  ========================================================= */
 const state = {
   step: "GREETING",
-  intent: null,                 // "pain" | "implant" | "checkup"
-  proposed_slot: null,          // {dateKey, time}
-  last_question_key: null,      // tracks last asked key question (for small inline corrections)
-  correction: {                 // structured correction flow
-    active: false,
-    target: null,               // "name"|"phone"|"pain_scale"|"preferred_time"|"reason"
-    resume_step: null           // where to go back after correction
-  },
+
+  // last asked "field" to support confirmations
+  lastField: null,          // "consent"|"reason"|"name"|"phone"|"pain_scale"|"preferred_time"|...
+
+  // edit/correction mode (from Edit buttons or voice command)
+  editMode: { active:false, target:null, resumeStep:null },
+
+  intent: null,             // "pain"|"implant"|"checkup"
+  proposed_slot: null,      // {dateKey,time}
+
   collected: {
+    consent: null,          // true/false
+    reason: null,
     name: null,
     phone: null,
-    reason: null,
+
+    // pain
     pain_scale: null,
     pain_duration: null,
     swelling: null,
     fever: null,
     meds: null,
+
+    // implant
     implant_when: null,
     implant_loose: null,
     bleeding: null,
+
     preferred_time: null
-  },
-  transcript_history: []
+  }
 };
 
-/** ===========================
- *  UI REFS
- *  =========================== */
+/** =========================================================
+ *  UI refs
+ *  ========================================================= */
 const chatEl = document.getElementById("chat");
 const liveEl = document.getElementById("liveTranscript");
 const summaryEl = document.getElementById("summaryBox");
 const urgencyPillEl = document.getElementById("urgencyPill");
+
 const langEl = document.getElementById("lang");
 const voiceSelectEl = document.getElementById("voiceSelect");
 const callStatusEl = document.getElementById("callStatus");
 const waveEl = document.getElementById("wave");
 const bookingBannerEl = document.getElementById("bookingBanner");
 
+const vNameEl = document.getElementById("vName");
+const vPhoneEl = document.getElementById("vPhone");
+const vReasonEl = document.getElementById("vReason");
+const vPainEl = document.getElementById("vPain");
+const vTimeEl = document.getElementById("vTime");
+
+/** Calendar refs */
 const calGridEl = document.getElementById("calGrid");
 const calLabelEl = document.getElementById("calLabel");
 const slotListEl = document.getElementById("slotList");
 const selDayLabelEl = document.getElementById("selDayLabel");
 
-/** ===========================
- *  CHAT RENDER
- *  =========================== */
+/** =========================================================
+ *  Chat render
+ *  ========================================================= */
 function escapeHtml(str) {
   return (str ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m]));
 }
@@ -408,9 +501,9 @@ function addMsg(who, txt) {
   chatEl.scrollTop = chatEl.scrollHeight;
 }
 
-/** ===========================
- *  TTS (queue-safe)
- *  =========================== */
+/** =========================================================
+ *  TTS
+ *  ========================================================= */
 let voices = [];
 function loadVoices() {
   voices = window.speechSynthesis.getVoices() || [];
@@ -421,90 +514,156 @@ function loadVoices() {
     opt.textContent = `${v.name} (${v.lang})`;
     voiceSelectEl.appendChild(opt);
   });
-  const targetLang = langEl.value;
-  const matchIdx = voices.findIndex(v => (v.lang || "").toLowerCase() === targetLang.toLowerCase());
+  const targetLang = langEl.value.toLowerCase();
+  const matchIdx = voices.findIndex(v => (v.lang || "").toLowerCase() === targetLang);
   if (matchIdx >= 0) voiceSelectEl.value = String(matchIdx);
 }
 window.speechSynthesis.onvoiceschanged = loadVoices;
 loadVoices();
 
-function speak(text, { interrupt = false } = {}) {
+function speak(text, { interrupt=false } = {}) {
   if (!text) return;
   if (interrupt) window.speechSynthesis.cancel();
-
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = langEl.value;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = langEl.value;
   const idx = parseInt(voiceSelectEl.value || "0", 10);
-  if (voices[idx]) utter.voice = voices[idx];
-  window.speechSynthesis.speak(utter);
+  if (voices[idx]) u.voice = voices[idx];
+  window.speechSynthesis.speak(u);
 }
 function assistantSay(text) {
   addMsg("ASSISTANT", text);
-  speak(text, { interrupt: false });
+  speak(text, { interrupt:false });
 }
-function assistantAsk(text, lastKey = null) {
-  state.last_question_key = lastKey; // track for inline corrections
+function assistantAsk(text, lastField = null) {
+  state.lastField = lastField;
   addMsg("ASSISTANT", text);
-  speak(text, { interrupt: false });
+  speak(text, { interrupt:false });
 }
 
-/** ===========================
- *  TEXTS (Variant A consent)
- *  =========================== */
-function getText(key) {
+/** =========================================================
+ *  Copy (summary)
+ *  ========================================================= */
+document.getElementById("btnCopy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(summaryEl.value || "");
+    addMsg("SYSTEM", t("copied"));
+  } catch {
+    addMsg("SYSTEM", t("copy_fail"));
+  }
+};
+
+/** =========================================================
+ *  Language texts (Option A consent + confirmations)
+ *  ========================================================= */
+function t(key, vars={}) {
   const de = {
+    copied: "Zusammenfassung kopiert.",
+    copy_fail: "Kopieren nicht möglich (Browser-Rechte).",
+
     opening: "Hallo! Ich bin die digitale Rezeption. Ich stelle ein paar kurze Fragen und leite die Infos an die Zahnarztpraxis weiter. Hinweis: Ich kann keine medizinische Beratung geben.",
     ask_consent: "Ist das für Sie in Ordnung? Bitte sagen Sie Ja oder Nein.",
+
     ask_reason: "Was ist der Grund für Ihren Besuch? Zum Beispiel: starke Schmerzen, Implantat-Problem, Kontrolle oder Reinigung.",
+    confirm_reason: 'Ich habe verstanden: "{{val}}". Stimmt das? Ja oder Nein.',
+
     ask_name: "Wie ist Ihr Name?",
+    confirm_name: 'Ich habe verstanden: "{{val}}". Stimmt das? Ja oder Nein.',
+
     ask_phone: "Wie ist Ihre Telefonnummer?",
+    confirm_phone: 'Ich habe verstanden: "{{val}}". Stimmt das? Ja oder Nein.',
+
+    // pain path
     pain_scale: "Wie stark sind die Schmerzen auf einer Skala von 0 bis 10?",
+    confirm_pain_scale: 'Ich habe {{val}} von 10 verstanden. Stimmt das? Ja oder Nein.',
     pain_duration: "Seit wann haben Sie die Schmerzen? Zum Beispiel: seit 2 Tagen oder seit einer Woche.",
     swelling: "Haben Sie Schwellung im Gesicht oder am Zahnfleisch? Ja oder nein.",
     fever: "Haben Sie Fieber? Ja oder nein.",
     meds: "Haben Sie Schmerzmittel oder Antibiotika genommen? Wenn ja, welche?",
+
+    // implant path
     implant_when: "Wann wurde das Implantat gesetzt? Ungefähres Datum oder wie viele Monate oder Jahre her.",
     implant_loose: "Fühlt sich das Implantat oder die Krone locker an? Ja oder nein.",
     bleeding: "Gibt es Blutung oder Eiter? Ja oder nein.",
+
+    // checkup
+    checkup_short: "Geht es um Kontrolle oder Reinigung?",
+
+    // appointment
     preferred_time: "Haben Sie eine bevorzugte Zeit oder einen bevorzugten Tag für den Termin?",
-    corr_which: "Was soll ich korrigieren? Zum Beispiel: Name, Telefonnummer, Schmerzen, Terminzeit oder Grund.",
-    corr_value_name: "Okay. Wie lautet der richtige Name?",
-    corr_value_phone: "Okay. Wie lautet die richtige Telefonnummer?",
-    corr_value_pain: "Okay. Wie stark sind die Schmerzen (0 bis 10)?",
-    corr_value_time: "Okay. Welche Terminzeit oder welcher Tag ist richtig?",
-    corr_value_reason: "Okay. Was ist der richtige Grund für den Besuch?",
-    confirm_done: "Danke. Das war’s. Ich habe alle Infos aufgenommen."
+    offer_slot: 'Ich sehe im Kalender {{slot}} frei. Soll ich buchen? Ja oder Nein.',
+    book_yes: "Gebucht (Demo). Bestätigung wurde gesendet.",
+    book_no_alt: 'Okay. Dann kann ich {{slot}} anbieten. Soll ich buchen? Ja oder Nein.',
+    book_unclear: "Soll ich den Termin buchen? Bitte sagen Sie Ja oder Nein.",
+
+    // edit
+    edit_prompt_name: "Okay. Wie lautet der richtige Name?",
+    edit_prompt_phone: "Okay. Wie lautet die richtige Telefonnummer?",
+    edit_prompt_reason: "Okay. Was ist der richtige Grund für den Besuch?",
+    edit_prompt_pain: "Okay. Wie stark sind die Schmerzen (0 bis 10)?",
+    edit_prompt_time: "Okay. Welche Terminzeit oder welcher Tag ist richtig?",
+    edited_ok: "Okay, korrigiert.",
+
+    done: "Danke. Das war’s. Ich habe alle Infos aufgenommen.",
+    no_consent: "Alles klar. Dann kann ich leider nicht fortfahren. Bitte rufen Sie die Praxis direkt an.",
+    no_slots: "Leider habe ich gerade keine verfügbaren Zeiten im Demo-Kalender."
   };
+
   const en = {
+    copied: "Summary copied.",
+    copy_fail: "Copy failed (browser permission).",
+
     opening: "Hello! I’m the digital receptionist. I’ll ask a few quick questions and pass the information to the clinic. Note: I can’t provide medical advice.",
     ask_consent: "Is that okay with you? Please say yes or no.",
+
     ask_reason: "What’s the reason for your visit? For example: severe pain, implant issue, checkup, or cleaning.",
+    confirm_reason: 'I heard: "{{val}}". Is that correct? Yes or no.',
+
     ask_name: "What is your name?",
+    confirm_name: 'I heard: "{{val}}". Is that correct? Yes or no.',
+
     ask_phone: "What is your phone number?",
+    confirm_phone: 'I heard: "{{val}}". Is that correct? Yes or no.',
+
     pain_scale: "How strong is the pain on a scale from 0 to 10?",
+    confirm_pain_scale: 'I heard {{val}} out of 10. Is that correct? Yes or no.',
     pain_duration: "How long have you had the pain? For example: 2 days or 1 week.",
     swelling: "Do you have swelling in the face or gums? Yes or no.",
     fever: "Do you have fever? Yes or no.",
     meds: "Have you taken painkillers or antibiotics? If yes, which ones?",
+
     implant_when: "When was the implant placed? Approximate date or how many months/years ago.",
     implant_loose: "Does the implant or crown feel loose? Yes or no.",
     bleeding: "Is there bleeding or pus? Yes or no.",
+
+    checkup_short: "Is this for a checkup or cleaning?",
+
     preferred_time: "Do you have a preferred day or time for the appointment?",
-    corr_which: "What should I correct? For example: name, phone number, pain level, appointment time, or reason.",
-    corr_value_name: "Okay. What is the correct name?",
-    corr_value_phone: "Okay. What is the correct phone number?",
-    corr_value_pain: "Okay. What is the pain level (0 to 10)?",
-    corr_value_time: "Okay. What is the correct day or time for the appointment?",
-    corr_value_reason: "Okay. What is the correct reason for the visit?",
-    confirm_done: "Thanks. That’s all. I’ve captured the information."
+    offer_slot: 'I see {{slot}} available in the calendar. Should I book it? Yes or no.',
+    book_yes: "Booked (demo). Confirmation has been sent.",
+    book_no_alt: 'Okay. Then I can offer {{slot}}. Should I book it? Yes or no.',
+    book_unclear: "Should I book the appointment? Please say yes or no.",
+
+    edit_prompt_name: "Okay. What is the correct name?",
+    edit_prompt_phone: "Okay. What is the correct phone number?",
+    edit_prompt_reason: "Okay. What is the correct reason for the visit?",
+    edit_prompt_pain: "Okay. What is the pain level (0 to 10)?",
+    edit_prompt_time: "Okay. What is the correct day or time for the appointment?",
+    edited_ok: "Okay, updated.",
+
+    done: "Thanks. That’s all. I’ve captured the information.",
+    no_consent: "Okay. Then I can’t continue. Please call the clinic directly.",
+    no_slots: "Unfortunately, there are no available slots in the demo calendar right now."
   };
-  const dict = (langEl.value.startsWith("de")) ? de : en;
-  return dict[key] || key;
+
+  const dict = langEl.value.startsWith("de") ? de : en;
+  let s = dict[key] || key;
+  for (const [k,v] of Object.entries(vars)) s = s.replaceAll(`{{${k}}}`, String(v));
+  return s;
 }
 
-/** ===========================
+/** =========================================================
  *  STT (Web Speech API)
- *  =========================== */
+ *  ========================================================= */
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
 let finalTextBuffer = "";
@@ -551,17 +710,6 @@ function setupRecognition() {
   };
 }
 
-langEl.addEventListener("change", () => {
-  if (rec) { try { rec.abort(); } catch {} }
-  setupRecognition();
-  loadVoices();
-  renderCalendar();
-  if (selectedDay) renderSlotsForDay(selectedDay);
-});
-
-/** ===========================
- *  BUTTONS
- *  =========================== */
 document.getElementById("btnStart").onclick = () => {
   if (!rec) setupRecognition();
   if (!rec) return;
@@ -577,45 +725,16 @@ document.getElementById("btnStart").onclick = () => {
   rec.start();
 };
 document.getElementById("btnStop").onclick = () => { if (rec) { try { rec.stop(); } catch {} } };
-document.getElementById("btnReset").onclick = () => resetSession();
 
-document.getElementById("btnFinalize").onclick = () => {
-  const s = buildSummary();
-  summaryEl.value = s.text;
-  setUrgencyPill(s.urgency);
-  assistantSay(langEl.value.startsWith("de")
-    ? "Hier ist die strukturierte Zusammenfassung für die Praxis."
-    : "Here is the structured handover summary for the clinic."
-  );
-  speak(langEl.value.startsWith("de")
-    ? "Danke. Ich habe die Informationen zusammengefasst. Bitte schauen Sie die Zusammenfassung auf dem Bildschirm an."
-    : "Thank you. I have summarized the information. Please review the summary on the screen.",
-    { interrupt: true }
-  );
-};
-document.getElementById("btnCopy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(summaryEl.value || "");
-    addMsg("SYSTEM", langEl.value.startsWith("de") ? "Zusammenfassung kopiert." : "Summary copied.");
-  } catch {
-    addMsg("SYSTEM", langEl.value.startsWith("de") ? "Kopieren nicht möglich (Browser-Rechte)." : "Copy failed (browser permission).");
-  }
-};
-
-/** ===========================
- *  PARSING HELPERS
- *  =========================== */
-function detectIntent(text) {
-  const t = text.toLowerCase();
-  if (/(implant|krone locker|locker|abutment|schraube)/i.test(t)) return "implant";
-  if (/(schmerz|pain|toothache|weh|notfall|emergency)/i.test(t)) return "pain";
-  if (/(kontrolle|checkup|reinigung|cleaning|prophylaxe)/i.test(t)) return "checkup";
-  return null;
-}
+/** =========================================================
+ *  Parsing helpers
+ *  ========================================================= */
 function parseYesNo(text) {
-  const t = text.toLowerCase().trim();
-  if (/(ja|yes|yep|genau|stimmt|ok|okay|bitte|mach|book|buchen)/.test(t)) return true;
-  if (/(nein|no|nope|nicht|lieber nicht|dont|don't)/.test(t)) return false;
+  const t0 = text.toLowerCase().trim();
+  const yes = /(ja|yes|yep|genau|stimmt|ok|okay|passt|korrekt|richtig|ja bitte)/.test(t0);
+  const no  = /(nein|no|nope|nicht|falsch|stimmt nicht|leider nicht|no thanks|dont|don't)/.test(t0);
+  if (yes && !no) return true;
+  if (no && !yes) return false;
   return null;
 }
 function extractPhone(text) {
@@ -637,76 +756,71 @@ function extractPainScale(text) {
   if (Number.isFinite(n) && n >= 0 && n <= 10) return n;
   return null;
 }
-function isCorrection(text){
-  const t = text.toLowerCase();
-  return (
-    t.includes("stimmt nicht") ||
-    t.includes("falsch") ||
-    t.includes("korrig") ||
-    t.includes("ändern") ||
-    t.includes("change") ||
-    t.includes("correct") ||
-    t.includes("wrong")
-  );
-}
-function detectCorrectionTarget(text){
-  const t = text.toLowerCase();
-  if (/(telefon|nummer|phone)/.test(t)) return "phone";
-  if (/(name)/.test(t)) return "name";
-  if (/(schmerz|pain|0|1|2|3|4|5|6|7|8|9|10)/.test(t) && /(schmerz|pain)/.test(t)) return "pain_scale";
-  if (/(termin|appointment|time|uhr|tag|day)/.test(t)) return "preferred_time";
-  if (/(grund|reason|visit)/.test(t)) return "reason";
+function detectIntent(text) {
+  const t0 = text.toLowerCase();
+  if (/(implant|krone locker|locker|abutment|schraube)/i.test(t0)) return "implant";
+  if (/(schmerz|pain|toothache|weh|notfall|emergency)/i.test(t0)) return "pain";
+  if (/(kontrolle|checkup|reinigung|cleaning|prophylaxe)/i.test(t0)) return "checkup";
   return null;
 }
 
-/** Quick inline corrections (no extra dialog) */
-function attemptInlineCorrection(text){
-  // If they say a phone-like thing at any time with correction wording
-  const ph = extractPhone(text);
-  if (ph && isCorrection(text)) {
-    state.collected.phone = ph;
-    assistantSay(langEl.value.startsWith("de")
-      ? `Okay, ich habe die Telefonnummer geändert: ${ph}.`
-      : `Okay, I updated the phone number: ${ph}.`
-    );
-    return true;
+/** Voice-command corrections (works anytime) */
+function parseVoiceCommandCorrection(text){
+  const t0 = text.toLowerCase();
+
+  // Name
+  // DE: "ändere name zu ..." / "mein name ist ..." (when in edit) / "korrigiere name ..."
+  // EN: "change my name to ..."
+  if (/(änder(e|n)\s+(den\s+)?name|korrigier(e|en)\s+(den\s+)?name|change my name)/.test(t0)) {
+    const val = text.replace(/.*?(änder(e|n)\s+(den\s+)?name(\s+zu)?|korrigier(e|en)\s+(den\s+)?name(\s+zu)?|change my name(\s+to)?)/i,"").trim();
+    if (val) return { target:"name", value: val };
   }
 
-  // If last question was pain_scale and they provide a number, treat it as correction/value
-  if (state.last_question_key === "pain_scale") {
+  // Phone
+  if (/(änder(e|n)\s+(die\s+)?(telefonnummer|nummer)|korrigier(e|en)\s+(die\s+)?(telefonnummer|nummer)|change my phone|change my number)/.test(t0)) {
+    const ph = extractPhone(text);
+    if (ph) return { target:"phone", value: ph };
+  }
+
+  // Reason
+  if (/(änder(e|n)\s+(den\s+)?grund|korrigier(e|en)\s+(den\s+)?grund|change (the )?reason)/.test(t0)) {
+    const val = text.replace(/.*?(änder(e|n)\s+(den\s+)?grund(\s+zu)?|korrigier(e|en)\s+(den\s+)?grund(\s+zu)?|change (the )?reason(\s+to)?)/i,"").trim();
+    if (val) return { target:"reason", value: val };
+  }
+
+  // Pain scale
+  if (/(änder(e|n)\s+schmerz|korrigier(e|en)\s+schmerz|change pain)/.test(t0)) {
     const n = extractPainScale(text);
-    if (n !== null) {
-      state.collected.pain_scale = n;
-      // Move forward safely if we are still on pain scale
-      if (state.step === "PAIN_SCALE") state.step = "PAIN_DURATION";
-      assistantSay(langEl.value.startsWith("de")
-        ? `Okay, ich habe ${n} gespeichert.`
-        : `Okay, I saved ${n}.`
-      );
-      return true;
-    }
+    if (n !== null) return { target:"pain_scale", value: n };
   }
 
-  // If last question was ask_phone and a phone is present, accept it
-  if (state.last_question_key === "ask_phone" && ph) {
-    state.collected.phone = ph;
-    if (state.step === "ASK_PHONE") state.step = "INTENT_FLOW";
-    assistantSay(langEl.value.startsWith("de")
-      ? `Danke.`
-      : `Thanks.`
-    );
-    return true;
+  // Preferred time
+  if (/(änder(e|n)\s+(den\s+)?termin|korrigier(e|en)\s+(den\s+)?termin|change (the )?appointment|change time)/.test(t0)) {
+    const val = text.replace(/.*?(änder(e|n)\s+(den\s+)?termin(\s+zu)?|korrigier(e|en)\s+(den\s+)?termin(\s+zu)?|change (the )?appointment(\s+to)?|change time(\s+to)?)/i,"").trim();
+    if (val) return { target:"preferred_time", value: val };
   }
 
-  return false;
+  return null;
 }
 
-/** ===========================
- *  CALENDAR + BOOKING (DEMO)
- *  =========================== */
+/** =========================================================
+ *  Captured fields panel render
+ *  ========================================================= */
+function refreshCapturedUI(){
+  vNameEl.textContent = state.collected.name || "—";
+  vPhoneEl.textContent = state.collected.phone || "—";
+  vReasonEl.textContent = state.collected.reason || "—";
+  vPainEl.textContent = (state.collected.pain_scale !== null && state.collected.pain_scale !== undefined)
+    ? `${state.collected.pain_scale}/10`
+    : "—";
+  vTimeEl.textContent = state.collected.preferred_time || "—";
+}
+
+/** =========================================================
+ *  Calendar demo
+ *  ========================================================= */
 let viewDate = new Date();
 let selectedDay = null;
-
 const availability = new Map(); // YYYY-MM-DD -> slots[]
 const booked = new Set();       // YYYY-MM-DD|HH:MM
 
@@ -770,7 +884,6 @@ function renderCalendar(){
     calGridEl.appendChild(cell);
   }
 }
-
 function renderSlotsForDay(d){
   slotListEl.innerHTML = "";
   const key = toKey(d);
@@ -786,27 +899,26 @@ function renderSlotsForDay(d){
     return;
   }
 
-  slots.forEach((t) => {
+  slots.forEach((t0) => {
     const s = document.createElement("div");
     s.className = "slot";
-    s.textContent = t;
-
-    if (isBooked(key, t)) s.classList.add("booked");
+    s.textContent = t0;
+    if (isBooked(key, t0)) s.classList.add("booked");
 
     s.onclick = () => {
-      if (isBooked(key, t)) return;
-      markBooked(key, t);
+      if (isBooked(key, t0)) return;
+      markBooked(key, t0);
       s.classList.add("booked");
       bookingBannerEl.classList.remove("hidden");
       assistantSay(langEl.value.startsWith("de")
-        ? `Gebucht (Demo): ${formatOffer(key, t)}.`
-        : `Booked (demo): ${formatOffer(key, t)}.`
+        ? `Gebucht (Demo): ${formatOffer(key, t0)}.`
+        : `Booked (demo): ${formatOffer(key, t0)}.`
       );
     };
+
     slotListEl.appendChild(s);
   });
 }
-
 document.getElementById("prevMonth").onclick = () => {
   viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()-1, 1);
   renderCalendar();
@@ -817,7 +929,6 @@ document.getElementById("nextMonth").onclick = () => {
   renderCalendar();
   if (selectedDay) renderSlotsForDay(selectedDay);
 };
-
 function formatOffer(dateKey, timeStr) {
   const d = new Date(dateKey + "T00:00:00");
   if (langEl.value.startsWith("de")) {
@@ -836,7 +947,6 @@ function findBestSlot(preferredText = "") {
     { keys: ["samstag","saturday","sa"], day: 6 },
     { keys: ["sonntag","sunday","so"], day: 0 },
   ];
-
   let preferredDow = null;
   for (const w of weekdayHints) {
     if (w.keys.some(k => pref.includes(k))) { preferredDow = w.day; break; }
@@ -845,453 +955,31 @@ function findBestSlot(preferredText = "") {
   const wantsAfternoon = /(afternoon|nachmittag)/.test(pref);
 
   const keys = Array.from(availability.keys()).sort();
-  // try match preferences
   for (const dateKey of keys) {
     const slots = availability.get(dateKey) || [];
     const d = new Date(dateKey + "T00:00:00");
     if (preferredDow !== null && d.getDay() !== preferredDow) continue;
 
-    for (const t of slots) {
-      if (isBooked(dateKey, t)) continue;
-      const hour = parseInt(t.split(":")[0], 10);
+    for (const t0 of slots) {
+      if (isBooked(dateKey, t0)) continue;
+      const hour = parseInt(t0.split(":")[0], 10);
       if (wantsMorning && hour >= 12) continue;
       if (wantsAfternoon && hour < 12) continue;
-      return { dateKey, time: t };
+      return { dateKey, time: t0 };
     }
   }
-  // fallback earliest
   for (const dateKey of keys) {
     const slots = availability.get(dateKey) || [];
-    for (const t of slots) {
-      if (!isBooked(dateKey, t)) return { dateKey, time: t };
+    for (const t0 of slots) {
+      if (!isBooked(dateKey, t0)) return { dateKey, time: t0 };
     }
   }
   return null;
 }
 
-/** ===========================
- *  FLOW HELPERS
- *  =========================== */
-function askByStep(){
-  // Always ask exactly ONE thing based on current step
-  switch (state.step) {
-    case "CONSENT":
-      assistantAsk(getText("ask_consent"), "ask_consent"); return;
-
-    case "ASK_REASON":
-      assistantAsk(getText("ask_reason"), "ask_reason"); return;
-
-    case "ASK_NAME":
-      assistantAsk(getText("ask_name"), "ask_name"); return;
-
-    case "ASK_PHONE":
-      assistantAsk(getText("ask_phone"), "ask_phone"); return;
-
-    case "PAIN_SCALE":
-      assistantAsk(getText("pain_scale"), "pain_scale"); return;
-
-    case "PAIN_DURATION":
-      assistantAsk(getText("pain_duration"), "pain_duration"); return;
-
-    case "SWELLING":
-      assistantAsk(getText("swelling"), "swelling"); return;
-
-    case "FEVER":
-      assistantAsk(getText("fever"), "fever"); return;
-
-    case "MEDS":
-      assistantAsk(getText("meds"), "meds"); return;
-
-    case "IMPLANT_WHEN":
-      assistantAsk(getText("implant_when"), "implant_when"); return;
-
-    case "IMPLANT_LOOSE":
-      assistantAsk(getText("implant_loose"), "implant_loose"); return;
-
-    case "BLEEDING":
-      assistantAsk(getText("bleeding"), "bleeding"); return;
-
-    case "CHECKUP_DONE":
-      // quick path question (not a key)
-      assistantAsk(langEl.value.startsWith("de") ? "Geht es um Kontrolle oder Reinigung?" : "Is this for a checkup or cleaning?", null);
-      return;
-
-    case "PREFERRED_TIME":
-      assistantAsk(getText("preferred_time"), "preferred_time"); return;
-
-    case "BOOK_CONFIRM":
-      if (state.proposed_slot) {
-        const { dateKey, time } = state.proposed_slot;
-        assistantAsk(
-          langEl.value.startsWith("de")
-            ? `Ich sehe im Kalender ${formatOffer(dateKey, time)} frei. Soll ich buchen?`
-            : `I see ${formatOffer(dateKey, time)} available in the calendar. Should I book it?`,
-          null
-        );
-      }
-      return;
-
-    case "CORR_WHICH":
-      assistantAsk(getText("corr_which"), "corr_which"); return;
-
-    case "CORR_VALUE":
-      if (state.correction.target === "name") assistantAsk(getText("corr_value_name"), "corr_value_name");
-      else if (state.correction.target === "phone") assistantAsk(getText("corr_value_phone"), "corr_value_phone");
-      else if (state.correction.target === "pain_scale") assistantAsk(getText("corr_value_pain"), "corr_value_pain");
-      else if (state.correction.target === "preferred_time") assistantAsk(getText("corr_value_time"), "corr_value_time");
-      else if (state.correction.target === "reason") assistantAsk(getText("corr_value_reason"), "corr_value_reason");
-      else assistantAsk(getText("corr_which"), "corr_which");
-      return;
-
-    default:
-      return;
-  }
-}
-
-function finalizeIfDone(){
-  if (state.step !== "DONE") return;
-  assistantSay(getText("confirm_done"));
-  const s = buildSummary();
-  summaryEl.value = s.text;
-  setUrgencyPill(s.urgency);
-  state.step = "DONE_FINAL";
-}
-
-/** ===========================
- *  STATE MACHINE
- *  =========================== */
-function resetSession() {
-  state.step = "GREETING";
-  state.intent = null;
-  state.proposed_slot = null;
-  state.last_question_key = null;
-  state.correction.active = false;
-  state.correction.target = null;
-  state.correction.resume_step = null;
-  state.transcript_history = [];
-  for (const k of Object.keys(state.collected)) state.collected[k] = null;
-
-  chatEl.innerHTML = "";
-  summaryEl.value = "";
-  setUrgencyPill("green");
-  bookingBannerEl.classList.add("hidden");
-
-  window.speechSynthesis.cancel();
-
-  // Variant A consent + small UX improvement (pause before consent)
-  assistantSay(getText("opening"));
-  setTimeout(() => {
-    state.step = "CONSENT";
-    askByStep(); // ask consent once
-  }, 800);
-}
-
-function handleUserUtterance(text) {
-  state.transcript_history.push(text);
-  addMsg("USER", text);
-
-  // Opportunistic extraction (only when empty)
-  if (!state.collected.phone) {
-    const ph = extractPhone(text);
-    if (ph) state.collected.phone = ph;
-  }
-  if (!state.collected.name) {
-    const nm = extractName(text);
-    if (nm) state.collected.name = nm;
-  }
-
-  // Inline correction (quick)
-  if (attemptInlineCorrection(text)) {
-    // after inline correction, ask next question for current step
-    askByStep();
-    return;
-  }
-
-  // If already inside correction flow, handle it first
-  if (state.step === "CORR_WHICH") {
-    const target = detectCorrectionTarget(text);
-    if (!target) {
-      askByStep();
-      return;
-    }
-    state.correction.active = true;
-    state.correction.target = target;
-    state.step = "CORR_VALUE";
-    askByStep();
-    return;
-  }
-  if (state.step === "CORR_VALUE") {
-    applyCorrectionValue(text);
-    // resume
-    state.correction.active = false;
-    const resume = state.correction.resume_step || "ASK_REASON";
-    state.correction.target = null;
-    state.correction.resume_step = null;
-    state.step = resume;
-    askByStep();
-    return;
-  }
-
-  // Trigger correction flow (global) — but not during consent
-  if (state.step !== "CONSENT" && isCorrection(text)) {
-    state.correction.resume_step = state.step; // come back where we were
-    state.step = "CORR_WHICH";
-    askByStep();
-    return;
-  }
-
-  // Normal flow
-  switch (state.step) {
-    case "CONSENT": {
-      const yn = parseYesNo(text);
-      if (yn === true) {
-        assistantSay(langEl.value.startsWith("de") ? "Danke." : "Thank you.");
-        state.step = "ASK_REASON";
-        askByStep();
-        return;
-      }
-      if (yn === false) {
-        assistantSay(langEl.value.startsWith("de")
-          ? "Alles klar. Dann kann ich leider nicht fortfahren. Bitte rufen Sie die Praxis direkt an."
-          : "Okay. Then I can’t continue. Please call the clinic directly."
-        );
-        state.step = "DONE";
-        finalizeIfDone();
-        return;
-      }
-      // unclear
-      askByStep();
-      return;
-    }
-
-    case "ASK_REASON": {
-      state.collected.reason = text.trim();
-      state.intent = detectIntent(text) || "pain";
-      state.step = "ASK_NAME";
-      askByStep();
-      return;
-    }
-
-    case "ASK_NAME": {
-      state.collected.name = extractName(text) || text.trim();
-      state.step = "ASK_PHONE";
-      askByStep();
-      return;
-    }
-
-    case "ASK_PHONE": {
-      state.collected.phone = extractPhone(text) || text.trim();
-      state.step = "INTENT_FLOW";
-      // fallthrough to compute next
-      break;
-    }
-
-    case "PAIN_SCALE": {
-      const n = extractPainScale(text);
-      if (n === null) {
-        // ask once again (no looping via nextQuestion)
-        askByStep();
-        return;
-      }
-      state.collected.pain_scale = n;
-      state.step = "PAIN_DURATION";
-      askByStep();
-      return;
-    }
-
-    case "PAIN_DURATION": {
-      state.collected.pain_duration = text.trim();
-      state.step = "SWELLING";
-      askByStep();
-      return;
-    }
-
-    case "SWELLING": {
-      const yn = parseYesNo(text);
-      state.collected.swelling = (yn === null) ? text.trim() : (yn ? "yes" : "no");
-      state.step = "FEVER";
-      askByStep();
-      return;
-    }
-
-    case "FEVER": {
-      const yn = parseYesNo(text);
-      state.collected.fever = (yn === null) ? text.trim() : (yn ? "yes" : "no");
-      state.step = "MEDS";
-      askByStep();
-      return;
-    }
-
-    case "MEDS": {
-      state.collected.meds = text.trim();
-      state.step = "PREFERRED_TIME";
-      askByStep();
-      return;
-    }
-
-    case "IMPLANT_WHEN": {
-      state.collected.implant_when = text.trim();
-      state.step = "IMPLANT_LOOSE";
-      askByStep();
-      return;
-    }
-
-    case "IMPLANT_LOOSE": {
-      const yn = parseYesNo(text);
-      state.collected.implant_loose = (yn === null) ? text.trim() : (yn ? "yes" : "no");
-      state.step = "BLEEDING";
-      askByStep();
-      return;
-    }
-
-    case "BLEEDING": {
-      const yn = parseYesNo(text);
-      state.collected.bleeding = (yn === null) ? text.trim() : (yn ? "yes" : "no");
-      state.step = "PREFERRED_TIME";
-      askByStep();
-      return;
-    }
-
-    case "CHECKUP_DONE": {
-      state.step = "PREFERRED_TIME";
-      askByStep();
-      return;
-    }
-
-    case "PREFERRED_TIME": {
-      state.collected.preferred_time = text.trim();
-      const best = findBestSlot(state.collected.preferred_time);
-      if (!best) {
-        assistantSay(langEl.value.startsWith("de")
-          ? "Leider habe ich gerade keine verfügbaren Zeiten im Demo-Kalender."
-          : "Unfortunately, there are no available slots in the demo calendar right now."
-        );
-        state.step = "DONE";
-        finalizeIfDone();
-        return;
-      }
-      state.proposed_slot = best;
-
-      // show in calendar
-      selectedDay = new Date(best.dateKey + "T00:00:00");
-      viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
-      renderCalendar();
-      renderSlotsForDay(selectedDay);
-
-      state.step = "BOOK_CONFIRM";
-      askByStep();
-      return;
-    }
-
-    case "BOOK_CONFIRM": {
-      const yn = parseYesNo(text);
-      if (yn === true && state.proposed_slot) {
-        const { dateKey, time } = state.proposed_slot;
-        markBooked(dateKey, time);
-
-        selectedDay = new Date(dateKey + "T00:00:00");
-        viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
-        renderCalendar();
-        renderSlotsForDay(selectedDay);
-
-        bookingBannerEl.classList.remove("hidden");
-
-        assistantSay(langEl.value.startsWith("de")
-          ? `Gebucht (Demo): ${formatOffer(dateKey, time)}. Bestätigung wurde gesendet.`
-          : `Booked (demo): ${formatOffer(dateKey, time)}. Confirmation has been sent.`
-        );
-
-        state.step = "DONE";
-        finalizeIfDone();
-        return;
-      }
-
-      if (yn === false) {
-        const next = findBestSlot("");
-        if (!next) {
-          assistantSay(langEl.value.startsWith("de")
-            ? "Okay. Dann bitte rufen Sie die Praxis an, um einen Termin zu finden."
-            : "Okay. Please call the clinic to arrange a time."
-          );
-          state.step = "DONE";
-          finalizeIfDone();
-          return;
-        }
-        state.proposed_slot = next;
-
-        selectedDay = new Date(next.dateKey + "T00:00:00");
-        viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
-        renderCalendar();
-        renderSlotsForDay(selectedDay);
-
-        // ask again (once)
-        askByStep();
-        return;
-      }
-
-      // unclear
-      assistantAsk(langEl.value.startsWith("de")
-        ? "Soll ich den Termin buchen? Bitte sagen Sie Ja oder Nein."
-        : "Should I book the appointment? Please say yes or no.",
-        null
-      );
-      return;
-    }
-
-    default:
-      break;
-  }
-
-  // INTENT_FLOW decision point
-  if (state.step === "INTENT_FLOW") {
-    if (state.intent === "implant") state.step = "IMPLANT_WHEN";
-    else if (state.intent === "checkup") state.step = "CHECKUP_DONE";
-    else state.step = "PAIN_SCALE";
-    askByStep();
-    return;
-  }
-}
-
-/** Correction value application */
-function applyCorrectionValue(text){
-  const target = state.correction.target;
-  if (target === "name") {
-    state.collected.name = extractName(text) || text.trim();
-    assistantSay(langEl.value.startsWith("de") ? "Okay, Name korrigiert." : "Okay, name corrected.");
-    return;
-  }
-  if (target === "phone") {
-    state.collected.phone = extractPhone(text) || text.trim();
-    assistantSay(langEl.value.startsWith("de") ? "Okay, Telefonnummer korrigiert." : "Okay, phone number corrected.");
-    return;
-  }
-  if (target === "pain_scale") {
-    const n = extractPainScale(text);
-    if (n !== null) {
-      state.collected.pain_scale = n;
-      assistantSay(langEl.value.startsWith("de") ? "Okay, Schmerzstärke korrigiert." : "Okay, pain level corrected.");
-    } else {
-      assistantSay(langEl.value.startsWith("de") ? "Ich habe keine Zahl (0–10) verstanden, aber ich notiere es so." : "I didn't catch a number (0–10), but I'll note it as is.");
-      state.collected.pain_scale = null;
-    }
-    return;
-  }
-  if (target === "preferred_time") {
-    state.collected.preferred_time = text.trim();
-    assistantSay(langEl.value.startsWith("de") ? "Okay, Terminwunsch korrigiert." : "Okay, appointment preference corrected.");
-    return;
-  }
-  if (target === "reason") {
-    state.collected.reason = text.trim();
-    state.intent = detectIntent(text) || state.intent || "pain";
-    assistantSay(langEl.value.startsWith("de") ? "Okay, Grund korrigiert." : "Okay, reason corrected.");
-    return;
-  }
-}
-
-/** ===========================
- *  URGENCY + SUMMARY
- *  =========================== */
+/** =========================================================
+ *  Urgency + Summary
+ *  ========================================================= */
 function computeUrgency() {
   let level = "green";
   const pain = state.collected.pain_scale;
@@ -1352,15 +1040,662 @@ function buildSummary() {
     lines.push(`Proposed slot (calendar): ${formatOffer(state.proposed_slot.dateKey, state.proposed_slot.time)}`);
   }
   lines.push("Safety note: This is not medical advice. Please triage clinically.");
+
   return { urgency, text: lines.join("\n") };
 }
 
-/** ===========================
- *  INIT
- *  =========================== */
-renderCalendar();
-resetSession();
-</script>
+document.getElementById("btnFinalize").onclick = () => {
+  const s = buildSummary();
+  summaryEl.value = s.text;
+  setUrgencyPill(s.urgency);
+  assistantSay(langEl.value.startsWith("de")
+    ? "Hier ist die strukturierte Zusammenfassung für die Praxis."
+    : "Here is the structured handover summary for the clinic."
+  );
+};
 
+/** =========================================================
+ *  Flow: asking (single place)
+ *  ========================================================= */
+function askCurrentStepOnce(){
+  // IMPORTANT: this function must NOT be called twice per turn.
+  switch(state.step){
+    case "CONSENT":
+      assistantAsk(t("ask_consent"), "consent");
+      return;
+
+    case "ASK_REASON":
+      assistantAsk(t("ask_reason"), "reason");
+      return;
+
+    case "CONFIRM_REASON":
+      assistantAsk(t("confirm_reason", { val: state.collected.reason || "—" }), "confirm_reason");
+      return;
+
+    case "ASK_NAME":
+      assistantAsk(t("ask_name"), "name");
+      return;
+
+    case "CONFIRM_NAME":
+      assistantAsk(t("confirm_name", { val: state.collected.name || "—" }), "confirm_name");
+      return;
+
+    case "ASK_PHONE":
+      assistantAsk(t("ask_phone"), "phone");
+      return;
+
+    case "CONFIRM_PHONE":
+      assistantAsk(t("confirm_phone", { val: state.collected.phone || "—" }), "confirm_phone");
+      return;
+
+    case "PAIN_SCALE":
+      assistantAsk(t("pain_scale"), "pain_scale");
+      return;
+
+    case "CONFIRM_PAIN_SCALE":
+      assistantAsk(t("confirm_pain_scale", { val: state.collected.pain_scale ?? "—" }), "confirm_pain_scale");
+      return;
+
+    case "PAIN_DURATION":
+      assistantAsk(t("pain_duration"), "pain_duration");
+      return;
+
+    case "SWELLING":
+      assistantAsk(t("swelling"), "swelling");
+      return;
+
+    case "FEVER":
+      assistantAsk(t("fever"), "fever");
+      return;
+
+    case "MEDS":
+      assistantAsk(t("meds"), "meds");
+      return;
+
+    case "IMPLANT_WHEN":
+      assistantAsk(t("implant_when"), "implant_when");
+      return;
+
+    case "IMPLANT_LOOSE":
+      assistantAsk(t("implant_loose"), "implant_loose");
+      return;
+
+    case "BLEEDING":
+      assistantAsk(t("bleeding"), "bleeding");
+      return;
+
+    case "CHECKUP_DONE":
+      assistantAsk(t("checkup_short"), "checkup_short");
+      return;
+
+    case "PREFERRED_TIME":
+      assistantAsk(t("preferred_time"), "preferred_time");
+      return;
+
+    case "OFFER_SLOT":
+      if (state.proposed_slot){
+        assistantAsk(t("offer_slot", { slot: formatOffer(state.proposed_slot.dateKey, state.proposed_slot.time) }), "offer_slot");
+      }
+      return;
+
+    case "EDIT_VALUE":
+      // Ask for the correct value depending on target
+      if (state.editMode.target === "name") assistantAsk(t("edit_prompt_name"), "edit_name");
+      else if (state.editMode.target === "phone") assistantAsk(t("edit_prompt_phone"), "edit_phone");
+      else if (state.editMode.target === "reason") assistantAsk(t("edit_prompt_reason"), "edit_reason");
+      else if (state.editMode.target === "pain_scale") assistantAsk(t("edit_prompt_pain"), "edit_pain");
+      else if (state.editMode.target === "preferred_time") assistantAsk(t("edit_prompt_time"), "edit_time");
+      return;
+
+    default:
+      return;
+  }
+}
+
+/** =========================================================
+ *  Correction helpers (Edit buttons + voice command)
+ *  ========================================================= */
+function startEdit(target){
+  // Resume to a safe point: after edit, continue from current step (or nearest)
+  state.editMode.active = true;
+  state.editMode.target = target;
+  state.editMode.resumeStep = state.step;
+
+  state.step = "EDIT_VALUE";
+  askCurrentStepOnce();
+}
+
+function applyEditValue(text){
+  const target = state.editMode.target;
+
+  if (target === "name"){
+    state.collected.name = extractName(text) || text.trim();
+  } else if (target === "phone"){
+    state.collected.phone = extractPhone(text) || text.trim();
+  } else if (target === "reason"){
+    state.collected.reason = text.trim();
+    state.intent = detectIntent(text) || state.intent || "pain";
+  } else if (target === "pain_scale"){
+    const n = extractPainScale(text);
+    state.collected.pain_scale = (n !== null) ? n : null;
+  } else if (target === "preferred_time"){
+    state.collected.preferred_time = text.trim();
+  }
+
+  refreshCapturedUI();
+  assistantSay(t("edited_ok"));
+
+  // If they edited preferred_time, we should re-offer slot
+  if (target === "preferred_time"){
+    const best = findBestSlot(state.collected.preferred_time || "");
+    if (best){
+      state.proposed_slot = best;
+      selectedDay = new Date(best.dateKey + "T00:00:00");
+      viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
+      renderCalendar();
+      renderSlotsForDay(selectedDay);
+      state.step = "OFFER_SLOT";
+      state.editMode.active = false;
+      state.editMode.target = null;
+      state.editMode.resumeStep = null;
+      askCurrentStepOnce();
+      return;
+    }
+  }
+
+  // Resume where we were
+  const resume = state.editMode.resumeStep || "ASK_REASON";
+  state.editMode.active = false;
+  state.editMode.target = null;
+  state.editMode.resumeStep = null;
+
+  // If resume step was a confirmation step, re-ask that confirmation with updated value.
+  // Otherwise just continue from a reasonable next step.
+  if (resume.startsWith("CONFIRM_")){
+    state.step = resume;
+    askCurrentStepOnce();
+    return;
+  }
+
+  state.step = resume;
+  // Don't auto-repeat the exact same question immediately if we were already waiting.
+  // Instead, ask the next logical step based on what we have.
+  continueFlowFromCurrent();
+}
+
+/** =========================================================
+ *  Main state machine
+ *  ========================================================= */
+function handleUserUtterance(text){
+  addMsg("USER", text);
+
+  // 1) Voice-command correction (works anytime)
+  const cmd = parseVoiceCommandCorrection(text);
+  if (cmd){
+    if (cmd.target === "name") state.collected.name = extractName(cmd.value) || cmd.value.trim();
+    if (cmd.target === "phone") state.collected.phone = extractPhone(cmd.value) || cmd.value.trim();
+    if (cmd.target === "reason") { state.collected.reason = cmd.value.trim(); state.intent = detectIntent(cmd.value) || state.intent || "pain"; }
+    if (cmd.target === "pain_scale") state.collected.pain_scale = cmd.value;
+    if (cmd.target === "preferred_time") state.collected.preferred_time = cmd.value.trim();
+
+    refreshCapturedUI();
+    assistantSay(t("edited_ok"));
+
+    // If preferred_time changed, re-offer slot
+    if (cmd.target === "preferred_time"){
+      const best = findBestSlot(state.collected.preferred_time || "");
+      if (best){
+        state.proposed_slot = best;
+        selectedDay = new Date(best.dateKey + "T00:00:00");
+        viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
+        renderCalendar();
+        renderSlotsForDay(selectedDay);
+        state.step = "OFFER_SLOT";
+        askCurrentStepOnce();
+        return;
+      }
+    }
+
+    // Otherwise, continue where we are without breaking the flow.
+    continueFlowFromCurrent();
+    return;
+  }
+
+  // 2) If we are in EDIT_VALUE, apply and resume
+  if (state.step === "EDIT_VALUE"){
+    applyEditValue(text);
+    return;
+  }
+
+  // 3) Normal flow steps
+  switch(state.step){
+
+    case "CONSENT": {
+      const yn = parseYesNo(text);
+      if (yn === true){
+        state.collected.consent = true;
+        assistantSay(langEl.value.startsWith("de") ? "Danke." : "Thank you.");
+        state.step = "ASK_REASON";
+        askCurrentStepOnce();
+        return;
+      }
+      if (yn === false){
+        state.collected.consent = false;
+        assistantSay(t("no_consent"));
+        state.step = "DONE";
+        finalizeAndShowSummary();
+        return;
+      }
+      // unclear -> ask again
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "ASK_REASON": {
+      state.collected.reason = text.trim();
+      state.intent = detectIntent(text) || "pain";
+      refreshCapturedUI();
+      state.step = "CONFIRM_REASON";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "CONFIRM_REASON": {
+      const yn = parseYesNo(text);
+      if (yn === true){
+        state.step = "ASK_NAME";
+        askCurrentStepOnce();
+        return;
+      }
+      if (yn === false){
+        // ask again
+        state.step = "ASK_REASON";
+        askCurrentStepOnce();
+        return;
+      }
+      // unclear
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "ASK_NAME": {
+      state.collected.name = extractName(text) || text.trim();
+      refreshCapturedUI();
+      state.step = "CONFIRM_NAME";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "CONFIRM_NAME": {
+      const yn = parseYesNo(text);
+      if (yn === true){
+        state.step = "ASK_PHONE";
+        askCurrentStepOnce();
+        return;
+      }
+      if (yn === false){
+        state.step = "ASK_NAME";
+        askCurrentStepOnce();
+        return;
+      }
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "ASK_PHONE": {
+      state.collected.phone = extractPhone(text) || text.trim();
+      refreshCapturedUI();
+      state.step = "CONFIRM_PHONE";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "CONFIRM_PHONE": {
+      const yn = parseYesNo(text);
+      if (yn === true){
+        // branch into intent flow
+        if (state.intent === "implant") state.step = "IMPLANT_WHEN";
+        else if (state.intent === "checkup") state.step = "CHECKUP_DONE";
+        else state.step = "PAIN_SCALE";
+        askCurrentStepOnce();
+        return;
+      }
+      if (yn === false){
+        state.step = "ASK_PHONE";
+        askCurrentStepOnce();
+        return;
+      }
+      askCurrentStepOnce();
+      return;
+    }
+
+    /** Pain path with confirmation for pain scale */
+    case "PAIN_SCALE": {
+      const n = extractPainScale(text);
+      if (n === null){
+        // just ask again
+        askCurrentStepOnce();
+        return;
+      }
+      state.collected.pain_scale = n;
+      refreshCapturedUI();
+      state.step = "CONFIRM_PAIN_SCALE";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "CONFIRM_PAIN_SCALE": {
+      const yn = parseYesNo(text);
+      if (yn === true){
+        state.step = "PAIN_DURATION";
+        askCurrentStepOnce();
+        return;
+      }
+      if (yn === false){
+        state.step = "PAIN_SCALE";
+        askCurrentStepOnce();
+        return;
+      }
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "PAIN_DURATION": {
+      state.collected.pain_duration = text.trim();
+      state.step = "SWELLING";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "SWELLING": {
+      const yn = parseYesNo(text);
+      state.collected.swelling = (yn === null) ? text.trim() : (yn ? "yes" : "no");
+      state.step = "FEVER";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "FEVER": {
+      const yn = parseYesNo(text);
+      state.collected.fever = (yn === null) ? text.trim() : (yn ? "yes" : "no");
+      state.step = "MEDS";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "MEDS": {
+      state.collected.meds = text.trim();
+      state.step = "PREFERRED_TIME";
+      askCurrentStepOnce();
+      return;
+    }
+
+    /** Implant path */
+    case "IMPLANT_WHEN": {
+      state.collected.implant_when = text.trim();
+      state.step = "IMPLANT_LOOSE";
+      askCurrentStepOnce();
+      return;
+    }
+    case "IMPLANT_LOOSE": {
+      const yn = parseYesNo(text);
+      state.collected.implant_loose = (yn === null) ? text.trim() : (yn ? "yes" : "no");
+      state.step = "BLEEDING";
+      askCurrentStepOnce();
+      return;
+    }
+    case "BLEEDING": {
+      const yn = parseYesNo(text);
+      state.collected.bleeding = (yn === null) ? text.trim() : (yn ? "yes" : "no");
+      state.step = "PREFERRED_TIME";
+      askCurrentStepOnce();
+      return;
+    }
+
+    /** Checkup */
+    case "CHECKUP_DONE": {
+      // no need to parse; proceed
+      state.step = "PREFERRED_TIME";
+      askCurrentStepOnce();
+      return;
+    }
+
+    /** Appointment */
+    case "PREFERRED_TIME": {
+      state.collected.preferred_time = text.trim();
+      refreshCapturedUI();
+
+      const best = findBestSlot(state.collected.preferred_time || "");
+      if (!best){
+        assistantSay(t("no_slots"));
+        state.step = "DONE";
+        finalizeAndShowSummary();
+        return;
+      }
+      state.proposed_slot = best;
+
+      // show on calendar UI
+      selectedDay = new Date(best.dateKey + "T00:00:00");
+      viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
+      renderCalendar();
+      renderSlotsForDay(selectedDay);
+
+      state.step = "OFFER_SLOT";
+      askCurrentStepOnce();
+      return;
+    }
+
+    case "OFFER_SLOT": {
+      const yn = parseYesNo(text);
+      if (yn === true && state.proposed_slot){
+        const { dateKey, time } = state.proposed_slot;
+        markBooked(dateKey, time);
+        bookingBannerEl.classList.remove("hidden");
+
+        selectedDay = new Date(dateKey + "T00:00:00");
+        viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
+        renderCalendar();
+        renderSlotsForDay(selectedDay);
+
+        assistantSay(t("book_yes"));
+        state.step = "DONE";
+        finalizeAndShowSummary();
+        return;
+      }
+
+      if (yn === false){
+        const next = findBestSlot("");
+        if (!next){
+          assistantSay(t("no_slots"));
+          state.step = "DONE";
+          finalizeAndShowSummary();
+          return;
+        }
+        state.proposed_slot = next;
+
+        selectedDay = new Date(next.dateKey + "T00:00:00");
+        viewDate = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
+        renderCalendar();
+        renderSlotsForDay(selectedDay);
+
+        assistantAsk(t("book_no_alt", { slot: formatOffer(next.dateKey, next.time) }), "offer_slot");
+        return;
+      }
+
+      // unclear
+      assistantAsk(t("book_unclear"), "offer_slot");
+      return;
+    }
+
+    default:
+      // If somehow in unknown step, recover
+      continueFlowFromCurrent();
+      return;
+  }
+}
+
+/** Continue flow safely based on what is missing (prevents loops) */
+function continueFlowFromCurrent(){
+  // If consent not done:
+  if (state.collected.consent !== true){
+    state.step = "CONSENT";
+    askCurrentStepOnce();
+    return;
+  }
+  if (!state.collected.reason){
+    state.step = "ASK_REASON"; askCurrentStepOnce(); return;
+  }
+  if (!state.collected.name){
+    state.step = "ASK_NAME"; askCurrentStepOnce(); return;
+  }
+  if (!state.collected.phone){
+    state.step = "ASK_PHONE"; askCurrentStepOnce(); return;
+  }
+
+  // If intent not set, infer
+  if (!state.intent) state.intent = detectIntent(state.collected.reason) || "pain";
+
+  // Path completion checks
+  if (state.intent === "pain"){
+    if (state.collected.pain_scale === null){ state.step = "PAIN_SCALE"; askCurrentStepOnce(); return; }
+    if (!state.collected.pain_duration){ state.step = "PAIN_DURATION"; askCurrentStepOnce(); return; }
+    if (!state.collected.swelling){ state.step = "SWELLING"; askCurrentStepOnce(); return; }
+    if (!state.collected.fever){ state.step = "FEVER"; askCurrentStepOnce(); return; }
+    if (!state.collected.meds){ state.step = "MEDS"; askCurrentStepOnce(); return; }
+  } else if (state.intent === "implant"){
+    if (!state.collected.implant_when){ state.step = "IMPLANT_WHEN"; askCurrentStepOnce(); return; }
+    if (!state.collected.implant_loose){ state.step = "IMPLANT_LOOSE"; askCurrentStepOnce(); return; }
+    if (!state.collected.bleeding){ state.step = "BLEEDING"; askCurrentStepOnce(); return; }
+  } else {
+    // checkup: nothing required
+  }
+
+  if (!state.collected.preferred_time){
+    state.step = "PREFERRED_TIME"; askCurrentStepOnce(); return;
+  }
+
+  if (!state.proposed_slot){
+    const best = findBestSlot(state.collected.preferred_time || "");
+    if (best){
+      state.proposed_slot = best;
+      state.step = "OFFER_SLOT";
+      askCurrentStepOnce();
+      return;
+    }
+  }
+
+  // done
+  state.step = "DONE";
+  finalizeAndShowSummary();
+}
+
+/** Finalize (summary + urgency) */
+function finalizeAndShowSummary(){
+  assistantSay(t("done"));
+  const s = buildSummary();
+  summaryEl.value = s.text;
+  setUrgencyPill(s.urgency);
+  refreshCapturedUI();
+}
+
+/** =========================================================
+ *  Buttons: Reset + Edit buttons
+ *  ========================================================= */
+document.getElementById("btnReset").onclick = () => resetSession();
+document.getElementById("editName").onclick  = () => startEdit("name");
+document.getElementById("editPhone").onclick = () => startEdit("phone");
+document.getElementById("editReason").onclick= () => startEdit("reason");
+document.getElementById("editPain").onclick  = () => startEdit("pain_scale");
+document.getElementById("editTime").onclick  = () => startEdit("preferred_time");
+
+/** =========================================================
+ *  Reset session (Variant A consent + small UX pause)
+ *  ========================================================= */
+function resetSession(){
+  // reset state
+  state.step = "GREETING";
+  state.lastField = null;
+  state.editMode.active = false;
+  state.editMode.target = null;
+  state.editMode.resumeStep = null;
+  state.intent = null;
+  state.proposed_slot = null;
+
+  for (const k of Object.keys(state.collected)) state.collected[k] = null;
+
+  // UI reset
+  chatEl.innerHTML = "";
+  summaryEl.value = "";
+  bookingBannerEl.classList.add("hidden");
+  setUrgencyPill("green");
+  refreshCapturedUI();
+
+  // stop speech
+  window.speechSynthesis.cancel();
+
+  // greeting + pause + consent (Option A)
+  assistantSay(t("opening"));
+  setTimeout(() => {
+    state.step = "CONSENT";
+    askCurrentStepOnce();
+  }, 800);
+}
+
+/** =========================================================
+ *  Language change
+ *  ========================================================= */
+langEl.addEventListener("change", () => {
+  if (rec) { try { rec.abort(); } catch {} }
+  setupRecognition();
+  loadVoices();
+
+  // keep UI, but re-render calendar labels
+  renderCalendar();
+  if (selectedDay) renderSlotsForDay(selectedDay);
+
+  // If we were mid-flow, ask current step again in new language
+  if (state.step && state.step !== "GREETING" && state.step !== "DONE" && state.step !== "DONE_FINAL"){
+    askCurrentStepOnce();
+  }
+});
+
+/** =========================================================
+ *  INIT
+ *  ========================================================= */
+renderCalendar();
+setupRecognition();
+resetSession();
+
+/** =========================================================
+ *  Hook STT end -> handleUserUtterance
+ *  ========================================================= */
+(function hookEnd(){
+  // already in setupRecognition()
+})();
+
+/** =========================================================
+ *  Wire STT to handler
+ *  ========================================================= */
+if (SpeechRecognition) {
+  // overwrite handlers after setupRecognition (safe)
+  const originalSetup = setupRecognition;
+  setupRecognition = function(){
+    originalSetup();
+    if (!rec) return;
+    rec.onend = () => {
+      document.getElementById("btnStart").disabled = false;
+      document.getElementById("btnStop").disabled = true;
+      callStatusEl.textContent = "Idle";
+      waveEl.classList.remove("active");
+
+      const finalText = (finalTextBuffer || "").trim();
+      finalTextBuffer = "";
+      liveEl.value = "";
+      if (finalText) handleUserUtterance(finalText);
+    };
+  };
+  setupRecognition();
+}
+</script>
 </body>
 </html>
